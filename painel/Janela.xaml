@@ -1,0 +1,95 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Live Editor PT-BR" Width="940" Height="680" MinWidth="720" MinHeight="520" WindowStartupLocation="CenterScreen"
+  Background="{DynamicResource Fundo}" Foreground="{DynamicResource Texto}" FontFamily="Segoe UI" FontSize="14">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Fundo" Color="#14201B"/>
+  <SolidColorBrush x:Key="Caixa" Color="#1E2E27"/>
+  <SolidColorBrush x:Key="Borda" Color="#6F8A7E"/>
+  <SolidColorBrush x:Key="Texto" Color="#F2F7F4"/>
+  <SolidColorBrush x:Key="Suave" Color="#B9CCC2"/>
+  <SolidColorBrush x:Key="Acao" Color="#F5D547"/>
+  <SolidColorBrush x:Key="SobreAcao" Color="#14201B"/>
+  <Style x:Key="Foco"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-3" StrokeThickness="2" Stroke="{DynamicResource Texto}"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="Background" Value="{DynamicResource Caixa}"/><Setter Property="BorderBrush" Value="{DynamicResource Borda}"/>
+   <Setter Property="Padding" Value="16,9"/><Setter Property="Margin" Value="0,0,10,8"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acao}"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+     </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="{DynamicResource Acao}"/><Setter Property="Foreground" Value="{DynamicResource SobreAcao}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="TabItem">
+   <Setter Property="Foreground" Value="{DynamicResource Suave}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+     <Border x:Name="b" Background="Transparent" BorderThickness="0,0,0,3" BorderBrush="Transparent" Padding="14,10"><ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acao}"/><Setter Property="Foreground" Value="{DynamicResource Texto}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Background" Value="{DynamicResource Caixa}"/><Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="CaretBrush" Value="{DynamicResource Texto}"/><Setter Property="BorderBrush" Value="{DynamicResource Borda}"/><Setter Property="Padding" Value="8,7"/></Style>
+  <Style TargetType="RadioButton"><Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="Margin" Value="0,4"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="Margin" Value="0,6"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/></Style>
+  <Style TargetType="ListView"><Setter Property="Background" Value="{DynamicResource Caixa}"/><Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="BorderBrush" Value="{DynamicResource Borda}"/></Style>
+  <Style TargetType="GridViewColumnHeader"><Setter Property="Foreground" Value="{DynamicResource Suave}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="GridViewColumnHeader"><Border Background="{DynamicResource Fundo}" Padding="8,7"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ListViewItem">
+   <Setter Property="Foreground" Value="{DynamicResource Texto}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListViewItem">
+     <Border x:Name="b" Background="Transparent" Padding="2,7"><GridViewRowPresenter/></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Acao}"/><Setter Property="Foreground" Value="{DynamicResource SobreAcao}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="T" TargetType="TextBlock"><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,6"/></Style>
+  <Style x:Key="P" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="{DynamicResource Suave}"/><Setter Property="Margin" Value="0,0,0,14"/></Style>
+ </Window.Resources>
+ <DockPanel x:Name="Raiz" Background="{DynamicResource Fundo}">
+  <Border DockPanel.Dock="Bottom" Background="{DynamicResource Caixa}" BorderBrush="{DynamicResource Borda}" BorderThickness="0,1,0,0" Padding="20,12">
+   <DockPanel>
+    <ProgressBar x:Name="Barra" DockPanel.Dock="Right" Width="150" Height="8" IsIndeterminate="True" Visibility="Hidden" Foreground="{DynamicResource Acao}" Background="{DynamicResource Fundo}" AutomationProperties.Name="Em andamento"/>
+    <TextBlock x:Name="Status" Text="Pronto." TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,16,0"/>
+   </DockPanel>
+  </Border>
+  <TabControl x:Name="Abas" Background="Transparent" Foreground="{DynamicResource Texto}" BorderThickness="0" Margin="12,8,12,0">
+   <TabItem Header="_Instalar"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="10,20">
+     <TextBlock x:Name="Estado" Style="{StaticResource T}"/>
+     <TextBlock x:Name="Pasta" Style="{StaticResource P}"/>
+     <WrapPanel><Button x:Name="BtInstalar" Style="{StaticResource Principal}" Content="I_nstalar português"/><Button x:Name="BtRemover" Content="_Voltar ao inglês"/><Button x:Name="BtPasta" Content="_Escolher pasta do editor"/></WrapPanel>
+     <TextBlock Style="{StaticResource P}" Margin="0,14,0,0" Text="Troca somente os textos e acrescenta os scripts PTBR. A DLL, o Launcher e os arquivos do patch não são alterados. Quando o Live Editor for atualizado, instale de novo."/>
+   </StackPanel></ScrollViewer></TabItem>
+   <TabItem Header="_Saves"><DockPanel Margin="10,20">
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource T}" Text="Voltar a carreira inteira no tempo"/><TextBlock Style="{StaticResource P}" Text="Copia suas carreiras e elencos. É a forma mais completa de desfazer tudo. Use com o jogo fechado."/></StackPanel>
+     <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0"><Button x:Name="BtSalvar" Style="{StaticResource Principal}" Content="Salvar _cópia agora"/><Button x:Name="BtRestaurar" Content="Restaurar s_elecionada"/><Button x:Name="BtAbrirSaves" Content="Abrir _pasta"/></WrapPanel>
+     <ListView x:Name="Lista" SelectionMode="Single" AutomationProperties.Name="Cópias dos saves"><ListView.View><GridView>
+      <GridViewColumn Header="Data" Width="190" DisplayMemberBinding="{Binding Data}"/><GridViewColumn Header="Tipo" Width="270" DisplayMemberBinding="{Binding Tipo}"/>
+      <GridViewColumn Header="Arquivos" Width="100" DisplayMemberBinding="{Binding Arquivos}"/><GridViewColumn Header="Tamanho" Width="120" DisplayMemberBinding="{Binding Tamanho}"/>
+     </GridView></ListView.View></ListView>
+   </DockPanel></TabItem>
+   <TabItem Header="_Restaurar no jogo"><DockPanel Margin="10,20">
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource T}" Text="Desfazer edições sem perder a carreira"/>
+      <TextBlock Style="{StaticResource P}" Text="No jogo, aperte F9 e abra Recursos &gt; Motor Lua. Execute PTBR_01_criar_backup antes de editar. Depois, PTBR_02 mostra o que mudou e PTBR_03 restaura tudo. Os demais restauram só uma parte."/>
+      <TextBlock Text="Qual backup os scripts devem usar?" FontWeight="SemiBold"/>
+      <RadioButton x:Name="RbUltimo" GroupName="q" Content="O mais recente"/><RadioButton x:Name="RbOriginal" GroupName="q" Content="O original (o primeiro desta carreira)"/>
+      <TextBlock Text="ID do jogador para PTBR_08 e PTBR_09" FontWeight="SemiBold" Margin="0,14,0,4"/>
+      <WrapPanel><TextBox x:Name="TxId" Width="140" MaxLength="7" Margin="0,0,10,8" AutomationProperties.Name="ID do jogador"/><Button x:Name="BtOpcoes" Style="{StaticResource Principal}" Content="Salvar _escolhas"/><Button x:Name="BtElenco" Content="A_tualizar elenco"/></WrapPanel>
+      <TextBlock Style="{StaticResource P}" Text="Digite o ID ou escolha na lista. Para preenchê-la, execute PTBR_12_relatorio_do_elenco no jogo."/></StackPanel>
+     <ListView x:Name="Elenco" SelectionMode="Single" AutomationProperties.Name="Elenco"><ListView.View><GridView>
+      <GridViewColumn Header="ID" Width="90" DisplayMemberBinding="{Binding ID}"/><GridViewColumn Header="Nome" Width="240" DisplayMemberBinding="{Binding Nome}"/><GridViewColumn Header="Posição" Width="90" DisplayMemberBinding="{Binding Posicao}"/>
+      <GridViewColumn Header="Idade" Width="80" DisplayMemberBinding="{Binding Idade}"/><GridViewColumn Header="Geral" Width="80" DisplayMemberBinding="{Binding Geral}"/><GridViewColumn Header="Potencial" Width="100" DisplayMemberBinding="{Binding Potencial}"/>
+     </GridView></ListView.View></ListView>
+   </DockPanel></TabItem>
+   <TabItem Header="_Acessibilidade"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="10,20">
+     <TextBlock Style="{StaticResource T}" Text="Live Editor, dentro do jogo"/><TextBlock x:Name="TxFonte" Margin="0,0,0,6"/>
+     <Slider x:Name="SlFonte" Minimum="12" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True" Width="360" HorizontalAlignment="Left" AutomationProperties.Name="Tamanho da fonte do Live Editor"/>
+     <WrapPanel Margin="0,10,0,20"><Button x:Name="BtFonte" Style="{StaticResource Principal}" Content="Salvar _fonte"/></WrapPanel>
+     <TextBlock Style="{StaticResource T}" Text="Este painel"/>
+     <CheckBox x:Name="CkContraste" Content="Alto _contraste"/><CheckBox x:Name="CkGrande" Content="Texto _grande"/>
+     <TextBlock Style="{StaticResource P}" Margin="0,8,0,0" Text="Tudo funciona pelo teclado: Tab para navegar e Alt com a letra sublinhada para acionar."/>
+   </StackPanel></ScrollViewer></TabItem>
+   <TabItem Header="_Logs"><DockPanel Margin="10,20">
+     <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0"><Button x:Name="BtLog" Content="At_ualizar"/><Button x:Name="BtCopiar" Content="_Copiar tudo"/><Button x:Name="BtAbrirLog" Content="Abrir _pasta"/></WrapPanel>
+     <TextBox x:Name="TxLog" IsReadOnly="True" FontFamily="Consolas" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Registro de ações"/>
+   </DockPanel></TabItem>
+  </TabControl>
+ </DockPanel>
+</Window>
