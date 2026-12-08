@@ -4,6 +4,8 @@ Tradução da interface do [FC 26 Live Editor](https://github.com/xAranaktu/FC-2
 
 **Este projeto não contém o Live Editor.** Baixe o original com o autor e instale este pacote por cima.
 
+> **Versão inicial:** testada fora do jogo, com banco de dados simulado. Copie seus saves pelo painel antes de usar os scripts de restauração.
+
 ## Créditos
 
 - **[xAranaktu (Aranaktu)](https://github.com/xAranaktu)**: criador do Live Editor, da API Lua e dos textos originais em inglês. Baixe e apoie pelo [Patreon](https://www.patreon.com/xAranaktu).
